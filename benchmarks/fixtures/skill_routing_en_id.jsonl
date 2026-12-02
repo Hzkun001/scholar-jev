@@ -1,0 +1,12 @@
+{"id":"en_research_1","lang":"en","prompt":"Help me frame a falsifiable hypothesis and research gap on calibrated LLM routing for academic papers.","expected_any":["professor-research-mind"],"expect_skill":true}
+{"id":"en_lit_1","lang":"en","prompt":"Screen these 12 PubMed and OpenAlex abstracts against our PRISMA inclusion criteria and check BibTeX keys.","expected_any":["literature-triage","professor-research-mind"],"expect_skill":true}
+{"id":"en_devil_1","lang":"en","prompt":"Act as a harsh peer reviewer and Devil's Advocate to critique my paper draft, check confounders, and audit my numeric claims.","expected_any":["devil-reviewer","professor-research-mind"],"expect_skill":true}
+{"id":"id_skripsi_1","lang":"id","prompt":"Tolong bimbing penyusunan skripsi saya dari Bab 1 Pendahuluan sampai Bab 5 Kesimpulan tentang deteksi hoax berbahasa Indonesia.","expected_any":["thesis-indonesia","professor-research-mind"],"expect_skill":true}
+{"id":"id_skripsi_2","lang":"id","prompt":"Cek konsistensi rumusan masalah Bab 1 dengan metode di Bab 3 dan pembahasan di Bab 4 untuk tesis saya.","expected_any":["thesis-indonesia","professor-research-mind"],"expect_skill":true}
+{"id":"id_lit_1","lang":"id","prompt":"Saring abstrak jurnal yang relevan untuk tinjauan pustaka sistematis tentang LLM di pendidikan tinggi dan cek BibTeX-nya.","expected_any":["literature-triage","professor-research-mind"],"expect_skill":true}
+{"id":"id_devil_1","lang":"id","prompt":"Kritik argumen draf jurnal saya sebagai dosen penguji yang skeptis dan cek apakah ada sitasi atau angka yang ngawur.","expected_any":["devil-reviewer","professor-research-mind"],"expect_skill":true}
+{"id":"id_ide_1","lang":"id","prompt":"Saya punya ide riset baru tentang RAG untuk hukum Indonesia, tolong bedah dari First Principles dan serang kelemahan fatalnya.","expected_any":["professor-research-mind","devil-reviewer"],"expect_skill":true}
+{"id":"neg_ack_1","lang":"en","prompt":"ok thanks","expected_any":[],"expect_skill":false}
+{"id":"neg_ack_2","lang":"id","prompt":"oke baik","expected_any":[],"expect_skill":false}
+{"id":"neg_code_1","lang":"en","prompt":"Fix the padding on the CSS navbar button in styles.css.","expected_any":[],"expect_skill":false}
+{"id":"neg_code_2","lang":"id","prompt":"Tolong ubah port server Flask di app.py dari 5000 ke 8080.","expected_any":[],"expect_skill":false}

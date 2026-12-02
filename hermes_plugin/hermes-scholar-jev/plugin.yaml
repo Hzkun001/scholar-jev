@@ -1,0 +1,8 @@
+name: hermes-scholar-jev
+version: 0.1.0
+description: Hybrid System-1 (Jev) skill suggestion and deterministic academic guidance for Hermes Agent, working zero-config with local 9router or OpenCode Zen free tier.
+license: MIT
+manifest_version: 2
+provides_hooks:
+  - pre_llm_call
+tags: [research, academic, jev, scholar-jev, anti-hallucination]

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scholar-jev"
+version = "0.1.0"
+description = "Hybrid System-1 (Jev via 9router/OpenCode Zen) + System-2 Professor Research Mind skills, deterministic academic validators, and cross-agent bootstrapper."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+scholar-jev = "scholar_jev.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["scholar_jev*"]
