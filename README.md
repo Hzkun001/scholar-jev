@@ -116,64 +116,49 @@ scholar-jev doctor --offline
 
 ---
 
-## How to Use (`scholar-jev` Day-to-Day)
+## How to Use (Prompt-First — No Terminal Commands Needed Daily)
 
-Once `install.py` and `scholar-jev doctor` succeed, you can use `scholar-jev` in **three ways**: inside your AI agent chat, across a full paper/thesis folder, or standalone from the terminal.
+> **Key rule:** You only use the terminal **once** to run `python3 install.py`. After that, **just talk to Antigravity (or Claude Code, Codex, OMP, Hermes) using normal prompts.** Your agent automatically loads the right `SKILL.md` and runs `scholar-jev` tools (`rubric`, `search`, `validate-citations`, etc.) behind the scenes.
 
-### Way 1 — Inside Your AI Agent (Antigravity, Claude Code, Codex, OMP, Hermes)
+### Everyday Workflow by Prompt (Copy-Paste or Adapt)
 
-1. Open your terminal or IDE in your research folder (for example, `mkdir ~/my-paper && cd ~/my-paper`).
-2. Start your agent (`agy`, `claude`, `codex`, `omp`, or `hermes`).
-3. Ask naturally—or paste one of the [Master Prompts](#master-prompts-ready-to-copy-paste). Because `install.py` configured your agent's global rules (`GEMINI.md`, `AGENTS.md`, `CLAUDE.md`) and linked the skills, the agent automatically activates `professor-research-mind` (and escalates to `thesis-indonesia`, `literature-triage`, or `devil-reviewer`).
-4. Work checkpoint by checkpoint: review the agent's Steel-Man critique and reply **`lanjut`** / **`continue`** (or give corrections) to advance to the next stage.
+Open your research folder (for example `~/skripsi/` or `~/my-paper/`) in Antigravity / your IDE, then prompt step by step:
 
-Useful natural prompts you can type anytime:
-- **Test an idea ruthlessly:** *"Evaluate this research idea from First Principles, run a Steel-Man counter-argument, and perform a Pre-Mortem on why reviewers would reject it."*
-- **Compare methods/baselines:** *"Compare approaches A, B, and C with calibrated tradeoffs; separate Evidence, Inference, and Speculation before recommending one."*
-- **Run Indonesian Skripsi workflow:** *"Bantu susun skripsi Bab 1–5 tentang [topik] dengan checkpoint per fase, lalu audit sitasi dan rumusan masalahnya."*
-- **Stress-test an existing draft:** *"Act as a Devil's Advocate reviewer on `manuscript.md`, run `scholar-jev validate-citations`, `validate-claims`, and `validate-thesis`, and list every blocking issue."*
+1. **Stage 1 — Ideation & Topic Stress-Test (Anti-Yes-Man):**
+   - **What you prompt:**
+     > *"Saya mau meneliti tentang [topik Anda]. Bedah dari First Principles, buat 3 opsi rumusan masalah, serang kelemahan fatalnya dengan Steel-Manning dan Pre-Mortem, lalu nilai skornya."*
+   - **What your agent does automatically:** Loads `professor-research-mind`, separates *Evidence / Inference / Speculation*, scores options (optionally via `scholar-jev rubric`), and challenges weak assumptions before you waste weeks.
 
-### Way 2 — Recommended Research Project Folder Workflow
+2. **Stage 2 — Literature Search & Screening:**
+   - **What you prompt:**
+     > *"Cari dan sintesiskan literatur tentang [topik] secara tematik untuk Bab 2 / Related Work. Jika ada hasil pencarian banyak atau file `.ris`/`.csv`, saring dulu dengan `literature-triage`, dan tandai `[BELUM TERVERIFIKASI]` kalau ada sumber yang belum tercek."*
+   - **What your agent does automatically:** Loads `literature-triage`, uses `scholar-jev search` / `scholar-jev screen` to filter noise and block prompt injections, and builds a thematic matrix.
 
-Keep your manuscript grounded by organizing one workspace folder per paper or thesis:
+3. **Stage 3 — Choosing Methodology & Outlining:**
+   - **What you prompt:**
+     > *"Bandingkan 3 pilihan metode/uji analisis terbaik untuk rumusan masalah kita, jelaskan tradeoff dan tingkat keyakinannya, lalu susun outline lengkap (Bab 1–5 / IMRaD)."*
+   - **What your agent does automatically:** Applies `Judgment -> Decision` calibration and maps every `RM` / `RQ` from introduction to methods, results, and conclusion.
 
-```text
-my-research/
-├── 01-proposal-ide.md       # First-principles framing, RM1..RMn / RQ1..RQn, Pre-Mortem
-├── 02-matriks-literatur.md  # Thematic synthesis & verified citation notes
-├── refs.bib                 # Verified BibTeX entries (exported from Zotero / DOI)
-├── results/
-│   └── metrics.csv          # Raw experimental / statistical outputs
-├── claims.json              # Machine-checkable numeric claims mapped to results/
-└── manuscript.md            # Draft manuscript (or bab1.md..bab5.md / paper.tex)
-```
+4. **Stage 4 — Writing Drafts + Automated Citation & Data Audit:**
+   - **What you prompt:**
+     > *"Tulis draf [Bab 4 / Results] berdasarkan data mentah di `results/metrics.csv` dan `refs.bib`. Setelah selesai, audit semua sitasi, angka klaim, dan konsistensi struktur naskahnya."*
+   - **What your agent does automatically:** Writes evidence-bound prose, then runs `scholar-jev validate-citations`, `validate-claims`, and `validate-thesis` in the background and fixes any mismatched numbers or missing BibTeX keys before showing you the final draft.
 
-Typical 5-step execution loop:
-1. **Frame & Vet (`professor-research-mind`):** Lock `RQ1..RQn` / `RM1..RMn` and score candidate directions (`scholar-jev rubric --file 01-proposal-ide.md`).
-2. **Search & Screen (`literature-triage`):** Filter search hits (`scholar-jev search`) and screen abstracts (`scholar-jev screen`), storing verified entries in `refs.bib`.
-3. **Draft (`professor-research-mind` / `thesis-indonesia`):** Draft section by section (`Introduction` -> `Methods` -> `Results` -> `Conclusion`), keeping numbers strictly tied to `results/`.
-4. **Run Deterministic Audits (before any review):**
-   ```bash
-   scholar-jev validate-citations manuscript.md --bib refs.bib
-   scholar-jev validate-claims claims.json --base-dir ./results
-   scholar-jev validate-thesis manuscript.md --mode auto
-   ```
-5. **Adversarial Referee Pass (`devil-reviewer`):** Fix every blocking deterministic failure (exit code `2`), then ask your agent to perform a 5-axis Devil's Advocate review and generate rebuttal/defense Q&A.
+5. **Stage 5 — Harsh Peer Review / Defense Simulation:**
+   - **What you prompt:**
+     > *"Sekarang bertindaklah sebagai dosen penguji / Devil's Advocate (`devil-reviewer`) untuk naskah saya. Cari bagian yang paling lemah untuk diserang saat sidang/review."*
+   - **What your agent does automatically:** Loads `devil-reviewer`, runs deterministic pre-checks, constructs the strongest counter-explanation, and prepares targeted revision fixes + defense Q&A.
 
-### Way 3 — Standalone Terminal CLI (Without an AI Chat Agent)
+Want **one single prompt** to run all 5 stages with `lanjut` checkpoints? Jump directly to [Master Prompts (Ready to Copy-Paste)](#master-prompts-ready-to-copy-paste).
 
-You can also run `scholar-jev` directly in bash pipelines or CI checks:
+### Optional: Running `scholar-jev` Directly in Terminal (For Scripts & CI Only)
+
+If you ever want to run checks yourself in bash or GitHub Actions without an AI chat agent:
 
 ```bash
-# 1. Ask Jev which skill fits a prompt
 scholar-jev pick-skill --turn "Audit my thesis citations and check Bab 1 to Bab 5 alignment"
-
-# 2. Score a draft proposal via Jev System-1 rubric (1-5)
-scholar-jev rubric --file 01-proposal-ide.md
-
-# 3. Run deterministic integrity checks in CI (non-zero exit code on failure)
-scholar-jev validate-citations manuscript.md --bib refs.bib && \
-scholar-jev validate-claims claims.json --base-dir ./results && \
+scholar-jev validate-citations manuscript.md --bib refs.bib
+scholar-jev validate-claims claims.json --base-dir ./results
 scholar-jev validate-thesis manuscript.md --mode skripsi
 ```
 
