@@ -150,6 +150,25 @@ When running `install.py --with-9router`:
 
 ---
 
+## Antigravity (`agy`) Configuration & Verification
+
+Antigravity discovers rules and skills through two mechanisms:
+
+1. **Global Context (`~/.gemini/GEMINI.md`):** Loaded unconditionally on every Antigravity session. Running `python3 install.py` (or `python3 install.py --agents antigravity`) injects the bounded `<!-- scholar-jev:start --> ... <!-- scholar-jev:end -->` auto-router block so Antigravity immediately knows when to load `professor-research-mind` and call `scholar-jev` tools.
+2. **Progressive Skill Discovery (`~/.gemini/config/skills/` and `~/.agents/skills/`):** `install.py` links all four skills (`professor-research-mind`, `thesis-indonesia`, `literature-triage`, `devil-reviewer`) into `~/.gemini/config/skills/` and `~/.agents/skills/`. Antigravity automatically sees their `name` and `description` metadata and loads `SKILL.md` on demand.
+3. **Non-Interactive Shell Environment:** Because Antigravity executes terminal commands in a non-interactive shell (without sourcing `~/.bashrc`), the generated `~/.local/bin/scholar-jev` launcher explicitly sources `~/.config/scholar-jev/env` before invoking Python, so `9router` / Zen credentials work automatically inside Antigravity. Make sure `~/.local/bin` is in your system `PATH` (or invoke `~/.local/bin/scholar-jev`).
+
+### Workspace-Level Setup (Optional for a Specific Thesis/Paper Repo)
+
+If you want a specific project folder (for example `~/skripsi/`) to carry project-level rules even on another machine, add a `.agents/AGENTS.md` or `GEMINI.md` at the repo root—Antigravity walks upward from the working directory to the git root and loads it automatically.
+
+### Quick Verification in Antigravity
+
+1. Run `scholar-jev doctor` and confirm `"antigravity"` shows all 4 `"installed_skills"` and `"router_active": true`.
+2. Start a fresh Antigravity session and ask: *"Bantu saya merumuskan ide riset dan cek sitasi draf paper saya."* Antigravity should automatically load `professor-research-mind` and run `scholar-jev` checks without needing manual skill names.
+
+---
+
 ## Complete CLI Reference & JSON Schemas
 
 ### 1. Diagnostics (`doctor`)
