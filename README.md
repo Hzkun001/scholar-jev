@@ -12,8 +12,8 @@
 
 1. [Core Idea: Why Hybrid System-1 + System-2?](#core-idea-why-hybrid-system-1--system-2)
 2. [Architecture & Request Flow](#architecture--request-flow)
-3. [Quick Start (One-Command Setup)](#quick-start-one-command-setup)
-4. [How to Use (`scholar-jev` Day-to-Day)](#how-to-use-scholar-jev-day-to-day)
+3. [Quick Start (Install via Agent Prompt OR Terminal)](#quick-start-install-via-agent-prompt-or-terminal)
+4. [How to Use (Prompt-First — No Terminal Commands Needed Daily)](#how-to-use-prompt-first--no-terminal-commands-needed-daily)
 5. [Zero-Friction Backend Resolution (`9router` & OpenCode Zen)](#zero-friction-backend-resolution-9router--opencode-zen)
 6. [Installed Skills & Auto-Routing Across Agents](#installed-skills--auto-routing-across-agents)
 7. [Antigravity (`agy`) Configuration & Verification](#antigravity-agy-configuration--verification)
@@ -70,19 +70,36 @@ User Prompt (EN / ID)
 
 ---
 
-## Quick Start (One-Command Setup)
+## Quick Start (Install via Agent Prompt OR Terminal)
 
-### 1. Clone and Preview Changes Safely (`--check`)
+### Option A — Install Directly From Antigravity, Claude Code, Codex, OMP, or Hermes (Prompt Only)
+
+You do **not** have to install manually in a terminal. Open **Antigravity** (or any supported AI coding agent) and paste this single prompt:
+
+```text
+Clone https://github.com/Hzkun001/scholar-jev.git into ~/Projects/AI-Agents/scholar-jev (or another folder you recommend if I don't specify one), inspect `python3 install.py --check`, then run `python3 install.py --with-9router` (or `python3 install.py` if npm/9router is unavailable). Afterward run `scholar-jev doctor`, verify that the 4 skills and auto-router blocks are active, and report the summary.
+```
+
+What your agent will do automatically:
+1. Clone the repository and run a safe dry-run (`python3 install.py --check`).
+2. Run `python3 install.py` (with `--with-9router` if desired) so Antigravity, OMP, Claude Code, Codex, and optional Hermes receive the skills, CLI launcher (`~/.local/bin/scholar-jev`), and bounded router blocks.
+3. Run `scholar-jev doctor` and report live backend readiness (`9router` or free OpenCode Zen).
+
+*(To install only for Antigravity, mention `--agents antigravity` in the prompt above; to start a fresh Antigravity session after installation, open a new conversation so the updated `~/.gemini/GEMINI.md` and `~/.gemini/config/skills/` take effect.)*
+
+### Option B — Manual One-Command Install in Terminal
+
+#### 1. Clone and Preview Changes Safely (`--check`)
 
 ```bash
-git clone https://github.com/<your-username>/scholar-jev.git
+git clone https://github.com/Hzkun001/scholar-jev.git
 cd scholar-jev
 python3 install.py --check
 ```
 
 `--check` runs a full dry-run report without creating or modifying any files.
 
-### 2. Install Across Detected Agents
+#### 2. Install Across Detected Agents
 
 ```bash
 # Default: auto-detect local 9router or fall back to zero-config OpenCode Zen (free)
@@ -104,7 +121,7 @@ Optional editable Python package install:
 pip install -e .
 ```
 
-### 3. Verify Live System Readiness
+#### 3. Verify Live System Readiness
 
 ```bash
 scholar-jev doctor
@@ -120,7 +137,7 @@ scholar-jev doctor --offline
 
 ## How to Use (Prompt-First — No Terminal Commands Needed Daily)
 
-> **Key rule:** You only use the terminal **once** to run `python3 install.py`. After that, **just talk to Antigravity (or Claude Code, Codex, OMP, Hermes) using normal prompts.** Your agent automatically loads the right `SKILL.md` and runs `scholar-jev` tools (`rubric`, `search`, `validate-citations`, etc.) behind the scenes.
+> **Key rule:** Once installed (via Option A prompt or Option B terminal), **just talk to Antigravity (or Claude Code, Codex, OMP, Hermes) using normal prompts.** Your agent automatically loads the right `SKILL.md` and runs `scholar-jev` tools (`rubric`, `search`, `validate-citations`, etc.) behind the scenes.
 
 ### Everyday Workflow by Prompt (Copy-Paste or Adapt)
 

@@ -12,7 +12,7 @@
 
 1. [Ide Inti: Mengapa Hibrida System-1 + System-2?](#ide-inti-mengapa-hibrida-system-1--system-2)
 2. [Arsitektur & Alur Eksekusi](#arsitektur--alur-eksekusi)
-3. [Instalasi Cepat (Satu Perintah)](#instalasi-cepat-satu-perintah)
+3. [Instalasi Cepat (Lewat Prompt Agen ATAU Terminal)](#instalasi-cepat-lewat-prompt-agen-atau-terminal)
 4. [Cara Pakai Sehari-hari (Berbasis Prompt, Tanpa Ribet Terminal)](#cara-pakai-sehari-hari-berbasis-prompt-tanpa-ribet-terminal)
 5. [Resolusi Backend Nol-Ribet (`9router` & OpenCode Zen)](#resolusi-backend-nol-ribet-9router--opencode-zen)
 6. [Skill Pack & Auto-Routing Lintas Agen](#skill-pack--auto-routing-lintas-agen)
@@ -70,9 +70,26 @@ Prompt Pengguna (ID / EN)
 
 ---
 
-## Instalasi Cepat (Satu Perintah)
+## Instalasi Cepat (Lewat Prompt Agen ATAU Terminal)
 
-### 1. Clone dan Cek Pratinjau Aman (`--check`)
+### Opsi A — Pasang Langsung dari Antigravity, Claude Code, Codex, OMP, atau Hermes (Cukup Pakai Prompt)
+
+Anda **tidak harus** memasang secara manual lewat terminal. Buka **Antigravity** (atau agen AI lain yang didukung), lalu tempelkan satu prompt ini:
+
+```text
+Clone https://github.com/Hzkun001/scholar-jev.git ke ~/Projects/AI-Agents/scholar-jev (atau folder lain yang rapi), cek pratinjau dengan `python3 install.py --check`, lalu jalankan `python3 install.py --with-9router` (atau `python3 install.py` jika npm/9router tidak tersedia). Setelah itu jalankan `scholar-jev doctor`, pastikan ke-4 skill dan blok auto-router sudah aktif, lalu laporkan ringkasannya.
+```
+
+Yang akan otomatis dikerjakan oleh agen Anda:
+1. Meng-clone repositori dan memeriksa pratinjau aman (`python3 install.py --check`).
+2. Menjalankan `python3 install.py` (dengan `--with-9router` bila perlu) agar Antigravity, OMP, Claude Code, Codex, dan Hermes opsional menerima skill, launcher CLI (`~/.local/bin/scholar-jev`), serta blok auto-router terpagar.
+3. Menjalankan `scholar-jev doctor` dan melaporkan status kesiapan backend (`9router` lokal atau OpenCode Zen gratis).
+
+*(Jika ingin memasang hanya untuk Antigravity saja, tambahkan `--agents antigravity` di prompt di atas. Setelah selesai, buka sesi/percakapan baru di Antigravity agar `~/.gemini/GEMINI.md` dan `~/.gemini/config/skills/` yang baru langsung terbaca.)*
+
+### Opsi B — Pasang Manual di Terminal (Satu Perintah)
+
+#### 1. Clone dan Cek Pratinjau Aman (`--check`)
 
 ```bash
 git clone https://github.com/Hzkun001/scholar-jev.git
@@ -82,7 +99,7 @@ python3 install.py --check
 
 `--check` hanya menampilkan pratinjau JSON tanpa mengubah file apa pun di mesin Anda.
 
-### 2. Pasang ke Semua Agen yang Terdeteksi
+#### 2. Pasang ke Semua Agen yang Terdeteksi
 
 ```bash
 # Bawaan: otomatis deteksi 9router lokal, atau fallback gratis OpenCode Zen
@@ -104,7 +121,7 @@ Instalasi mode *editable* Python (opsional):
 pip install -e .
 ```
 
-### 3. Verifikasi Kesiapan Sistem
+#### 3. Verifikasi Kesiapan Sistem
 
 ```bash
 scholar-jev doctor
@@ -120,7 +137,7 @@ scholar-jev doctor --offline
 
 ## Cara Pakai Sehari-hari (Berbasis Prompt, Tanpa Ribet Terminal)
 
-> **Aturan penting:** Terminal hanya dipakai **sekali** saat menjalankan `python3 install.py`. Setelah itu, **Anda cukup mengobrol lewat prompt biasa di Antigravity (atau Claude Code, Codex, OMP, Hermes).** Agen akan otomatis membaca `SKILL.md` yang relevan dan menjalankan tool `scholar-jev` di belakang layar untuk Anda.
+> **Aturan penting:** Setelah terpasang (lewat Opsi A prompt agen maupun Opsi B terminal), **Anda cukup mengobrol lewat prompt biasa di Antigravity (atau Claude Code, Codex, OMP, Hermes).** Agen akan otomatis membaca `SKILL.md` yang relevan dan menjalankan tool `scholar-jev` di belakang layar untuk Anda.
 
 ### Alur Kerja Harian Lewat Prompt (Tinggal Salin atau Sesuaikan)
 
