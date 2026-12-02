@@ -144,7 +144,9 @@ When running `install.py --with-9router`:
   4. `devil-reviewer` — Five-axis adversarial referee simulation combining deterministic pre-checks, Steel-Man counter-explanations, confounder auditing, and Pre-Mortem verdicts.
 - **Agent Skill Symlinks (or Copies):** Linked automatically into `~/.gemini/config/skills/` (Antigravity), `~/.claude/skills/` (Claude Code), `~/.codex/skills/` (Codex), and `~/.hermes/skills/scholar-jev/` (Hermes).
 - **Bounded Auto-Router Blocks (`<!-- scholar-jev:start --> ... <!-- scholar-jev:end -->`):** Inserted idempotently (with timestamped `.bak-scholar-jev-*` backups) into `~/.gemini/GEMINI.md`, `~/.omp/agent/AGENTS.md`, `~/.claude/CLAUDE.md`, and `~/.codex/AGENTS.md`.
-- **Thin Hermes Plugin (`hermes-scholar-jev`):** Copied into `~/.hermes/plugins/hermes-scholar-jev/` (with a standalone copy of `scholar_jev/`) to register a `pre_llm_call` skill-suggestion hook inside Hermes Agent.
+- **Thin Hermes Plugin (`hermes-scholar-jev`, optional):** Installed **only if** `~/.hermes` is detected (or selected via `--agents hermes`), copied into `~/.hermes/plugins/hermes-scholar-jev/` to register a `pre_llm_call` skill-suggestion hook inside Hermes Agent.
+
+> **Note:** Hermes Agent is **not required**. `scholar-jev` relies on **`9router` (or zero-config OpenCode Zen)** as its Jev System-1 backend and works independently in Antigravity, OMP, Claude Code, Codex, or directly via the `scholar-jev` CLI.
 
 ---
 
