@@ -11,15 +11,17 @@
 1. [Core Idea: Why Hybrid System-1 + System-2?](#core-idea-why-hybrid-system-1--system-2)
 2. [Architecture & Request Flow](#architecture--request-flow)
 3. [Quick Start (One-Command Setup)](#quick-start-one-command-setup)
-4. [Zero-Friction Backend Resolution (`9router` & OpenCode Zen)](#zero-friction-backend-resolution-9router--opencode-zen)
-5. [Installed Skills & Auto-Routing Across Agents](#installed-skills--auto-routing-across-agents)
-6. [Complete CLI Reference & JSON Schemas](#complete-cli-reference--json-schemas)
-7. [Master Prompts (Ready to Copy-Paste)](#master-prompts-ready-to-copy-paste)
-8. [Configuration & Security Model](#configuration--security-model)
-9. [Tests & Observed Benchmark Results](#tests--observed-benchmark-results)
-10. [Repository Layout](#repository-layout)
-11. [Troubleshooting & Uninstallation](#troubleshooting--uninstallation)
-12. [Documentation & License](#documentation--license)
+4. [How to Use (`scholar-jev` Day-to-Day)](#how-to-use-scholar-jev-day-to-day)
+5. [Zero-Friction Backend Resolution (`9router` & OpenCode Zen)](#zero-friction-backend-resolution-9router--opencode-zen)
+6. [Installed Skills & Auto-Routing Across Agents](#installed-skills--auto-routing-across-agents)
+7. [Antigravity (`agy`) Configuration & Verification](#antigravity-agy-configuration--verification)
+8. [Complete CLI Reference & JSON Schemas](#complete-cli-reference--json-schemas)
+9. [Master Prompts (Ready to Copy-Paste)](#master-prompts-ready-to-copy-paste)
+10. [Configuration & Security Model](#configuration--security-model)
+11. [Tests & Observed Benchmark Results](#tests--observed-benchmark-results)
+12. [Repository Layout](#repository-layout)
+13. [Troubleshooting & Uninstallation](#troubleshooting--uninstallation)
+14. [Documentation & License](#documentation--license)
 
 ---
 
@@ -110,6 +112,69 @@ Or without internet access:
 
 ```bash
 scholar-jev doctor --offline
+```
+
+---
+
+## How to Use (`scholar-jev` Day-to-Day)
+
+Once `install.py` and `scholar-jev doctor` succeed, you can use `scholar-jev` in **three ways**: inside your AI agent chat, across a full paper/thesis folder, or standalone from the terminal.
+
+### Way 1 — Inside Your AI Agent (Antigravity, Claude Code, Codex, OMP, Hermes)
+
+1. Open your terminal or IDE in your research folder (for example, `mkdir ~/my-paper && cd ~/my-paper`).
+2. Start your agent (`agy`, `claude`, `codex`, `omp`, or `hermes`).
+3. Ask naturally—or paste one of the [Master Prompts](#master-prompts-ready-to-copy-paste). Because `install.py` configured your agent's global rules (`GEMINI.md`, `AGENTS.md`, `CLAUDE.md`) and linked the skills, the agent automatically activates `professor-research-mind` (and escalates to `thesis-indonesia`, `literature-triage`, or `devil-reviewer`).
+4. Work checkpoint by checkpoint: review the agent's Steel-Man critique and reply **`lanjut`** / **`continue`** (or give corrections) to advance to the next stage.
+
+Useful natural prompts you can type anytime:
+- **Test an idea ruthlessly:** *"Evaluate this research idea from First Principles, run a Steel-Man counter-argument, and perform a Pre-Mortem on why reviewers would reject it."*
+- **Compare methods/baselines:** *"Compare approaches A, B, and C with calibrated tradeoffs; separate Evidence, Inference, and Speculation before recommending one."*
+- **Run Indonesian Skripsi workflow:** *"Bantu susun skripsi Bab 1–5 tentang [topik] dengan checkpoint per fase, lalu audit sitasi dan rumusan masalahnya."*
+- **Stress-test an existing draft:** *"Act as a Devil's Advocate reviewer on `manuscript.md`, run `scholar-jev validate-citations`, `validate-claims`, and `validate-thesis`, and list every blocking issue."*
+
+### Way 2 — Recommended Research Project Folder Workflow
+
+Keep your manuscript grounded by organizing one workspace folder per paper or thesis:
+
+```text
+my-research/
+├── 01-proposal-ide.md       # First-principles framing, RM1..RMn / RQ1..RQn, Pre-Mortem
+├── 02-matriks-literatur.md  # Thematic synthesis & verified citation notes
+├── refs.bib                 # Verified BibTeX entries (exported from Zotero / DOI)
+├── results/
+│   └── metrics.csv          # Raw experimental / statistical outputs
+├── claims.json              # Machine-checkable numeric claims mapped to results/
+└── manuscript.md            # Draft manuscript (or bab1.md..bab5.md / paper.tex)
+```
+
+Typical 5-step execution loop:
+1. **Frame & Vet (`professor-research-mind`):** Lock `RQ1..RQn` / `RM1..RMn` and score candidate directions (`scholar-jev rubric --file 01-proposal-ide.md`).
+2. **Search & Screen (`literature-triage`):** Filter search hits (`scholar-jev search`) and screen abstracts (`scholar-jev screen`), storing verified entries in `refs.bib`.
+3. **Draft (`professor-research-mind` / `thesis-indonesia`):** Draft section by section (`Introduction` -> `Methods` -> `Results` -> `Conclusion`), keeping numbers strictly tied to `results/`.
+4. **Run Deterministic Audits (before any review):**
+   ```bash
+   scholar-jev validate-citations manuscript.md --bib refs.bib
+   scholar-jev validate-claims claims.json --base-dir ./results
+   scholar-jev validate-thesis manuscript.md --mode auto
+   ```
+5. **Adversarial Referee Pass (`devil-reviewer`):** Fix every blocking deterministic failure (exit code `2`), then ask your agent to perform a 5-axis Devil's Advocate review and generate rebuttal/defense Q&A.
+
+### Way 3 — Standalone Terminal CLI (Without an AI Chat Agent)
+
+You can also run `scholar-jev` directly in bash pipelines or CI checks:
+
+```bash
+# 1. Ask Jev which skill fits a prompt
+scholar-jev pick-skill --turn "Audit my thesis citations and check Bab 1 to Bab 5 alignment"
+
+# 2. Score a draft proposal via Jev System-1 rubric (1-5)
+scholar-jev rubric --file 01-proposal-ide.md
+
+# 3. Run deterministic integrity checks in CI (non-zero exit code on failure)
+scholar-jev validate-citations manuscript.md --bib refs.bib && \
+scholar-jev validate-claims claims.json --base-dir ./results && \
+scholar-jev validate-thesis manuscript.md --mode skripsi
 ```
 
 ---
