@@ -1,5 +1,7 @@
 # scholar-jev
 
+**English** · [Bahasa Indonesia](README.id.md)
+
 **Hybrid System-1 (`Jev`) + System-2 (`Professor Research Mind`) Academic Research Stack, Deterministic Validators, and One-Command Cross-Agent Bootstrapper.**
 
 `scholar-jev` turns AI coding and research agents (**Antigravity**, **OMP**, **Hermes Agent**, **Claude Code**, and **Codex**) into disciplined academic collaborators in a single command—built purely on the **Python 3.10+ standard library** with **zero external `pip` dependencies** and **zero mandatory paid API keys**.
